@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razorpay No-Code Subscription Builder</title>
+    <link href="https://cloudflare.com" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .card { border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .btn-primary { background-color: #3399cc; border: none; }
+        .btn-primary:hover { background-color: #287a9e; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-dark">🚀 Razorpay Subscription Builder</h2>
+                    <p class="text-muted">Create instant payment links for your recurring business</p>
+                </div>
+                <div class="card p-4 mb-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Plan Name</label>
+                        <input type="text" id="planName" class="form-control" value="Monthly Tiffin Service">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Amount (in INR)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="number" id="amount" class="form-control" value="500">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Billing Frequency</label>
+                        <select id="period" class="form-select">
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly" selected>Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                    <button onclick="generateLink()" class="btn btn-primary w-100 py-2 fw-bold">Generate Subscription Link</button>
+                </div>
+                <div id="resultBox" class="card p-4 border-success bg-white text-center" style="display: none;">
+                    <h5 class="text-success fw-bold mb-3">✅ Link Created Successfully!</h5>
+                    <p class="text-muted small mb-3">Copy the link below and share it with your customers:</p>
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control bg-light text-dark" id="linkText" readonly>
+                        <button class="btn btn-outline-secondary" onclick="copyLink()">Copy</button>
+                    </div>
+                    <a id="testLink" href="#" target="_blank" class="btn btn-link text-decoration-none">Test Open Link ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function generateLink() {
+            var name = encodeURIComponent(document.getElementById('planName').value);
+            var amt = document.getElementById('amount').value;
+            var freq = document.getElementById('period').value;
+            var simulatedUrl = "https://razorpay.com" + name + "&amt=" + amt + "&period=" + freq;
+            document.getElementById('linkText').value = simulatedUrl;
+            document.getElementById('testLink').href = simulatedUrl;
+            document.getElementById('resultBox').style.display = 'block';
+        }
+        function copyLink() {
+            var copyText = document.getElementById("linkText");
+            copyText.select();
+            navigator.clipboard.writeText(copyText.value);
+            alert("Copied subscription link!");
+        }
+    </script>
+</body>
+</html>
